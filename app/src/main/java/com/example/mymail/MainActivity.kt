@@ -1,5 +1,6 @@
 package com.example.mymail
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -10,7 +11,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
-import androidx.fragment.app.Fragment
 import com.example.mymail.fragments.MessageFragment
 import com.google.android.material.navigation.NavigationView
 
@@ -41,7 +41,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             supportActionBar?.title = "Inbox"
         }
 
-        // Setup Spinner in header
         val headerView = navView.getHeaderView(0)
         val spinner: Spinner = headerView.findViewById(R.id.email_spinner)
         val emails = arrayOf("carladom@gmail.com", "alu123@ieselcaminas.org", "correocarla@gmail.es")
@@ -55,24 +54,37 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         return true
     }
 
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_settings -> {
+                startActivity(Intent(this, SettingsActivity::class.java))
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         var title = ""
         when (item.itemId) {
-            R.id.nav_inbox -> {
-                title = "Inbox"
-            }
-            R.id.nav_outbox -> {
-                title = "Outbox"
-            }
-            R.id.nav_trash -> {
-                title = "Trash"
-            }
-            R.id.nav_spam -> {
-                title = "Spam"
+            R.id.nav_inbox -> title = "Inbox"
+            R.id.nav_outbox -> title = "Outbox"
+            R.id.nav_trash -> title = "Trash"
+            R.id.nav_spam -> title = "Spam"
+            R.id.nav_settings -> {
+                startActivity(Intent(this, SettingsActivity::class.java))
+                drawerLayout.closeDrawer(GravityCompat.START)
+                return true
             }
         }
-        supportFragmentManager.beginTransaction().replace(R.id.fragment_container, MessageFragment.newInstance(title)).commit()
-        supportActionBar?.title = title
+        
+        if (title.isNotEmpty()) {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, MessageFragment.newInstance(title))
+                .commit()
+            supportActionBar?.title = title
+        }
+        
         drawerLayout.closeDrawer(GravityCompat.START)
         return true
     }
