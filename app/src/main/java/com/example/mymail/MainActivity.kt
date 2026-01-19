@@ -13,7 +13,7 @@ import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.example.mymail.fragments.MessageFragment
 import com.google.android.material.navigation.NavigationView
-
+//He creado una nueva Activity(SettingsActivity) que esta hecha con Compose y se puede acceder mediante el menú o los 3 puntos de la Toolbar
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
     private lateinit var drawerLayout: DrawerLayout
